@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIGFLIX - 현재 상영작</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <section class="featured" id="featured">
+    <div class="featured__backdrop">
+      <img id="featured-img" class="featured__img is-hidden" hidden alt="">
+      <div class="featured__gradient"></div>
+    </div>
+
+    <header class="header">
+      <div class="header__inner">
+        <h1 class="logo">BIGFLIX</h1>
+        <nav class="nav">
+          <a href="#" class="nav__link nav__link--active">현재 상영작</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="featured-loading" class="featured__loading">
+      <div class="loading__spinner"></div>
+      <p>영화를 불러오는 중...</p>
+    </div>
+
+    <div id="featured-content" class="featured__content is-hidden" hidden>
+      <div class="title-row title-row--featured">
+        <h2 id="featured-title" class="featured__title"></h2>
+        <span id="featured-country" class="country-badge"></span>
+      </div>
+      <p id="featured-overview" class="featured__overview"></p>
+      <div class="featured__meta">
+        <span id="featured-date" class="featured__date"></span>
+        <span id="featured-rating" class="featured__rating"></span>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="movies">
+      <h2 class="section-title">지금 상영 중인 영화</h2>
+
+      <div id="error" class="error is-hidden" hidden>
+        <p id="error-message">영화 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+        <p class="error__hint">로컬 서버(<code>http://localhost:8080</code>)로 열었는지 확인해 주세요.</p>
+        <button id="retry-btn" class="retry-btn">다시 시도</button>
+      </div>
+
+      <div id="movie-grid" class="movie-grid" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by BIGMOUNT</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
